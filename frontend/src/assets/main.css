@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0B1120;
+  --bg-surface: #111827;
+  --bg-surface-hover: #1E293B;
+  --border-subtle: #273449;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --accent-primary: #E11D48;
+  --accent-hover: #BE123C;
+  --accent-soft: rgba(225, 29, 72, 0.14);
+  --surface-shadow: none;
+  --status-success: #10B981;
+  --status-warning: #F59E0B;
+  --status-error: #EF4444;
+  --status-info: #06B6D4;
+  --cluster-0: #F43F5E;
+  --cluster-1: #06B6D4;
+  --cluster-2: #F59E0B;
+  --cluster-3: #10B981;
+  --cluster-4: #8B5CF6;
+  --cluster-5: #3B82F6;
+  --cluster-6: #F97316;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F1F5F9;
+  --border-subtle: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --accent-primary: #BE123C;
+  --accent-hover: #9F1239;
+  --accent-soft: rgba(190, 18, 60, 0.1);
+  --surface-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --status-success: #10B981;
+  --status-warning: #D97706;
+  --status-error: #DC2626;
+  --status-info: #0891B2;
+  --cluster-0: #F43F5E;
+  --cluster-1: #06B6D4;
+  --cluster-2: #F59E0B;
+  --cluster-3: #10B981;
+  --cluster-4: #8B5CF6;
+  --cluster-5: #3B82F6;
+  --cluster-6: #F97316;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.font-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--surface-shadow);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
