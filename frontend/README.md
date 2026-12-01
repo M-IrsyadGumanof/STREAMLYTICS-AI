@@ -27,28 +27,33 @@ frontend/
 │   ├── assets/
 │   │   └── main.css             # Konfigurasi Tailwind CSS 4 & token tema Dark/Light
 │   ├── components/
-│   │   ├── Sidebar.vue          # Sidebar navigasi responsif (collapsible + mobile drawer)
-│   │   ├── Navbar.vue           # Sticky navbar, indikator status API, & toggle tema
-│   │   ├── StatCard.vue         # Kartu metrik KPI dengan skeleton loader
-│   │   ├── HeroCluster3D.vue    # Visualisasi Ruang Cluster 3D interaktif di Dashboard
-│   │   └── ClusterChart.vue     # Wrapper Chart.js (Doughnut & Bar) reaktif tema
+│   │   ├── Sidebar.vue            # Sidebar navigasi responsif (collapsible + mobile drawer)
+│   │   ├── Navbar.vue             # Sticky navbar, indikator status API, & toggle tema
+│   │   ├── StatCard.vue           # Kartu metrik KPI dengan skeleton loader
+│   │   ├── DummyDataBanner.vue    # Banner penanda mode data placeholder sementara
+│   │   ├── ContentDetailDrawer.vue# Slide-over drawer detail konten (GET /api/dataset/:id)
+│   │   ├── HeroCluster3D.vue      # Observatorium Ruang Cluster 3D interaktif di Dashboard
+│   │   ├── ClusterChart.vue       # Grafik Chart.js (Doughnut & Bar) reaktif tema
+│   │   └── ClusterScatterChart.vue# Scatter Plot interaktif & posisi centroid (Chart.js)
+│   ├── utils/
+│   │   └── placeholderData.js     # Palet cluster & placeholder sementara berformat API backend
 │   ├── views/
-│   │   ├── DashboardView.vue    # Homepage / Dashboard utama
-│   │   ├── DatasetView.vue      # Dataset Explorer (dalam pengembangan)
-│   │   ├── ClusteringView.vue   # Clustering Analysis (dalam pengembangan)
-│   │   ├── VisualizationView.vue# Cluster Visualization (dalam pengembangan)
-│   │   ├── InsightsView.vue     # Cluster Insights (dalam pengembangan)
-│   │   └── PreprocessingView.vue# Preprocessing Information (dalam pengembangan)
+│   │   ├── DashboardView.vue      # Homepage / Dashboard utama + sinkronisasi 3D
+│   │   ├── DatasetView.vue        # Dataset Explorer (search, filter, paginasi, drawer)
+│   │   ├── ClusteringView.vue     # Clustering Analysis (filter cluster & POST run)
+│   │   ├── VisualizationView.vue  # Cluster Visualization (Scatter, Bar, Doughnut)
+│   │   ├── InsightsView.vue       # Cluster Insights (profil centroid & contoh konten)
+│   │   └── PreprocessingView.vue  # Preprocessing Information (alur pipeline & fitur)
 │   ├── router/
-│   │   └── index.js             # Routing 6 halaman wajib
+│   │   └── index.js               # Routing 6 halaman wajib
 │   ├── services/
-│   │   └── api.js               # Instance Axios & endpoint REST API
+│   │   └── api.js                 # Instance Axios & endpoint REST API
 │   ├── stores/
-│   │   └── uiStore.js           # State tema, sidebar, dan status koneksi API
-│   ├── App.vue                  # Kerangka layout utama
+│   │   └── uiStore.js             # State tema, sidebar, dan status koneksi API
+│   ├── App.vue                    # Kerangka layout utama
 │   └── main.js
-├── DESIGN.md                    # Panduan sistem desain visual UI/UX
-├── .env.example                 # Contoh konfigurasi environment
+├── DESIGN.md                      # Panduan sistem desain visual UI/UX
+├── .env.example                   # Contoh konfigurasi environment
 └── package.json
 ```
 
@@ -60,13 +65,17 @@ frontend/
 - Setup project Vue 3 + Vite + Tailwind CSS 4 + Vue Router + Pinia + Axios + Chart.js.
 - Sistem tema **Dual Mode** (Dark Mode default + Toggle Light Mode tersimpan di `localStorage`).
 - Layout utama responsif (`Sidebar.vue` collapsible di desktop / drawer di mobile, `Navbar.vue` sticky).
-- Halaman **Dashboard (`DashboardView.vue`)** lengkap dengan efek **Ruang Cluster 3D Interaktif**, 4 `StatCard` KPI, grafik `ClusterChart`, skeleton loading, empty state, dan banner penanda data placeholder sementara saat backend belum aktif.
-- Kerangka routing untuk seluruh 6 halaman wajib.
+- **Seluruh 6 Halaman Utama telah diimplementasikan** dan diselaraskan dengan struktur JSON backend Express:
+  1. `DashboardView.vue` — Full-width Observatorium Ruang Cluster 3D interaktif, 4 KPI `StatCard`, grafik & ringkasan cluster tersinkronisasi dua arah.
+  2. `DatasetView.vue` — Pencarian judul, filter `media_type`, paginasi, dan `ContentDetailDrawer`.
+  3. `ClusteringView.vue` — Filter cluster, tabel hasil K-Means, dan pemicu `POST /api/clustering/run`.
+  4. `VisualizationView.vue` — Scatter Plot interaktif (pilihan sumbu X/Y + posisi centroid) serta Bar & Doughnut Chart.
+  5. `InsightsView.vue` — Kartu karakteristik tiap cluster beserta perbandingan fitur centroid dan contoh konten representatif.
+  6. `PreprocessingView.vue` — Ringkasan tahapan preprocessing `streaming_content_trends.csv`, `StandardScaler`, dan referensi evaluasi model.
 
 ### Tahap Berikutnya
-- Implementasi penuh halaman **Dataset Explorer** (pencarian, filter, paginasi, dan slide-over drawer detail konten).
-- Implementasi halaman **Clustering Analysis**, **Cluster Visualization**, **Cluster Insights**, dan **Preprocessing Information**.
-- Integrasi penuh dengan REST API Backend (Express.js & FastAPI ML Service).
+- Penambahan animasi mikro ringan & polesan transisi UI.
+- Integrasi langsung dengan server Backend Express + MySQL + FastAPI ML Service saat model final dari tim ML siap.
 
 ---
 
