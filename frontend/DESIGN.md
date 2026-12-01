@@ -194,17 +194,18 @@ MOBILE (< 1024px)
 
 ## 6. Homepage 3D Spatial Signature Effect (`DashboardView.vue`)
 
-Sesuai arahan ketua tim untuk menghadirkan efek 3D di halaman Homepage (`DashboardView.vue`), desain ini menerapkan **Interactive 3D Spatial Cluster Stage** yang ringan, relevan dengan topik K-Means Clustering, dan tetap menjaga performa Vue + Vite:
+Sesuai arahan ketua tim dan preferensi desain, halaman Homepage (`DashboardView.vue`) menghadirkan **Full-Width Hybrid 3D Spatial Cluster Observatory** — panggung 3D lebar penuh (`min-height: 450px–480px`) berbasis HTML5 `<canvas>` 60fps yang ringan (tanpa library eksternal berat) dan tersinkronisasi dua arah dengan grafik serta kartu ringkasan cluster:
 
-1. **Interactive 3D Spatial Cluster Canvas:**
-   - Panel Hero di `DashboardView.vue` menampilkan kanvas HTML5 `<canvas>` 3D ringan (tanpa library berat yang membebani bundle) yang memproyeksikan titik-titik cluster konten dalam ruang 3 dimensi (merepresentasikan dimensi fitur seperti `popularity`, `vote_average`, dan `vote_count`).
-   - Titik-titik cluster diberi warna sesuai **Palet Kategorikal Cluster** dan bergerak/berotasi lembut mengelilingi pusat centroid, serta merespons gerakan kursor (*mouse parallax*) atau *drag-to-rotate* di desktop.
-2. **Subtle CSS 3D Perspective Tilt:**
-   - Kartu showcase utama pada area Hero menerapkan `perspective(1000px)` dengan kemiringan 3D halus (maksimal `±4°` hingga `±6°`) saat kursor melintas di atas kartu, dipadukan dengan pendar sorotan tepi bernuansa *Cinema Crimson* yang sangat terkendali di Dark Mode.
+1. **Full-Width Interactive 3D Cluster Canvas:**
+   - Memproyeksikan titik konten (`popularity`, `vote_average`, `vote_count`) beserta bingkai kubus sumbu 3D, garis taut ke pusat centroid, dan **pulsing radar ring** pada setiap centroid dengan warna **Palet Kategorikal Cluster**.
+   - Pada layar desktop (`>= 1024px`), pusat proyeksi 3D digeser ke area kanan agar overlay judul, deskripsi, dan CTA di sebelah kiri tetap terbaca jelas tanpa menghalangi awan titik 3D.
+2. **Kontrol Kamera, Hover Tooltip, & Sinkronisasi Dua Arah:**
+   - **Drag 360° & Kontrol HUD:** Pengguna dapat memutar ruang 3D bebas dengan pointer, melakukan *Zoom In/Out*, menjeda/memutar *auto-orbit*, serta mereset kamera.
+   - **Hover Node Tooltip:** Mengarahkan kursor ke titik konten menampilkan tooltip detail (`title`, `media_type`, `release_year`, `cluster_id`, `popularity`, `vote_average`, `vote_count`).
+   - **Bidirectional Sync:** Mengklik titik 3D, pill filter cluster di bawah panggung, segmen `ClusterChart`, atau kartu ringkasan cluster akan menerbangkan sudut kamera 3D (*fly-to centroid*) dan meredupkan cluster lainnya secara serempak.
 3. **Batasan & Aksesibilitas:**
-   - Efek 3D **hanya hadir di area Hero Homepage** (`DashboardView.vue`), tidak diterapkan pada card tabel atau grafik Chart.js agar akurasi pembacaan data tetap terjaga.
-   - Wajib menghormati preferensi sistem `prefers-reduced-motion: reduce`: jika aktif, rotasi kanvas dan efek *perspective tilt* otomatis berhenti menjadi tampilan statis yang rapi.
-   - Pada perangkat mobile, kepadatan partikel 3D dikurangi atau dijadikan rotasi lambat hemat daya agar frame rate tetap lancar.
+   - Efek 3D **hanya hadir di area Hero Homepage** (`DashboardView.vue`), tidak diterapkan pada tabel atau grafik analitik di halaman lain agar akurasi pembacaan data tetap terjaga.
+   - Menghormati `prefers-reduced-motion: reduce`: animasi orbit otomatis dan denyut centroid berhenti menjadi tampilan statis yang rapi, sementara pada mobile jumlah sampel titik disederhanakan agar performa tetap lancar.
 
 ---
 

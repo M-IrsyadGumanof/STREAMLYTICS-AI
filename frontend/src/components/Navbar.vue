@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, shallowRef } from 'vue'
 import { useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import {
@@ -15,8 +15,15 @@ const route = useRoute()
 const uiStore = useUiStore()
 const { isDark, sidebarCollapsed, apiStatus } = storeToRefs(uiStore)
 
+const scrollProgress = shallowRef(0)
+let scrollRafId = null
+
 const pageTitle = computed(() => route.meta?.title || 'Dashboard')
 const pageSubtitle = computed(() => route.meta?.subtitle || '')
+
+const progressStyle = computed(() => ({
+  transform: `scaleX(${scrollProgress.value})`,
+}))
 
 const statusBadge = computed(() => {
   switch (apiStatus.value) {
@@ -53,6 +60,36 @@ const statusBadge = computed(() => {
         bgColor: 'var(--bg-surface-hover)',
       }
   }
+})
+
+function updateScrollProgress() {
+  scrollRafId = null
+  const docEl = document.documentElement
+  const maxScroll = docEl.scrollHeight - window.innerHeight
+  if (maxScroll <= 0) {
+    scrollProgress.value = 0
+    return
+  }
+  scrollProgress.value = Math.min(1, Math.max(0, window.scrollY / maxScroll))
+}
+
+function handleScroll() {
+  if (scrollRafId !== null) return
+  scrollRafId = window.requestAnimationFrame(updateScrollProgress)
+}
+
+onMounted(() => {
+  updateScrollProgress()
+  window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('resize', handleScroll, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  if (scrollRafId !== null) {
+    window.cancelAnimationFrame(scrollRafId)
+  }
+  window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('resize', handleScroll)
 })
 </script>
 
@@ -125,6 +162,13 @@ const statusBadge = computed(() => {
         <span class="hidden sm:inline">{{ isDark ? 'Mode Terang' : 'Mode Gelap' }}</span>
       </button>
     </div>
+
+    <!-- Top Scroll Progress Bar -->
+    <div
+      class="scroll-progress-bar pointer-events-none absolute right-0 bottom-0 left-0 h-[2px]"
+      :style="progressStyle"
+      aria-hidden="true"
+    />
   </header>
 </template>
 
@@ -132,5 +176,11 @@ const statusBadge = computed(() => {
 .navbar-shell {
   background-color: var(--bg-surface);
   border-color: var(--border-subtle);
+}
+
+.scroll-progress-bar {
+  background-color: var(--accent-primary);
+  transform-origin: left center;
+  will-change: transform;
 }
 </style>
