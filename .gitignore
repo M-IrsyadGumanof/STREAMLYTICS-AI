@@ -15,6 +15,7 @@ pnpm-debug.log*
 
 # === ENVIRONMENT VARIABLES ===
 .env
+.env.example
 .env.local
 .env.development.local
 .env.test.local
@@ -73,3 +74,4 @@ frontend/.vite/
 # === TEMP ===
 tmp/
 temp/
+

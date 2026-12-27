@@ -35,3 +35,4 @@ const getSummary = async (req, res, next) => {
 };
 
 module.exports = { getSummary };
+

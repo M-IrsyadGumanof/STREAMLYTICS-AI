@@ -275,3 +275,4 @@ def predict_batch(request: BatchRequest):
         "cluster_summary": cluster_summary,
         "n_clusters":     model_state["n_clusters"] or len(cluster_members),
     }
+

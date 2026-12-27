@@ -77,3 +77,4 @@ module.exports = {
   predictSingle: safeCall(predictSingle),
   predictBatch:  safeCall(predictBatch),
 };
+
