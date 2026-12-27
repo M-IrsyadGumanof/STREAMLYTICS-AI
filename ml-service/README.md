@@ -123,3 +123,4 @@ sklearn.pipeline.Pipeline([
 Backend Express (`backend/src/services/mlService.js`) sudah dikonfigurasi untuk memanggil service ini di `http://localhost:8000`.
 
 Pastikan variabel `ML_SERVICE_URL` di file `.env` backend sudah diset dengan benar.
+
